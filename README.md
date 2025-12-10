@@ -38,4 +38,5 @@ Password: secret_sauce
 
 Why I built this
 
-I made this project to practice modern UI automation using Playwright and Pytest. It gives me a clean starting point to build more tests, try different automation approaches, and later run this in continuous integration using GitHub Actions.
+
+I made this project to practice modern UI automation using Playwright and Pytest.
