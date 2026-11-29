@@ -1,42 +1,70 @@
-Playwright UI Automation project
+# Playwright UI Test: SauceDemo Login and Cart (Python)
 
-This project is a simple UI automation test I created using Python, Playwright, and Pytest. The test opens the SauceDemo website, signs in with the demo credentials they provide, adds an item to the cart, checks that the correct item is present, takes a screenshot, and closes the browser. I built this as a beginner QA automation example.
+An end-to-end UI test written in Python with Playwright and pytest. It signs in to the [SauceDemo](https://www.saucedemo.com/) practice store, adds a product to the cart, and checks that the right item is there.
 
-What this project uses
+## What the test does
 
-Python 3
-Playwright
-Pytest
+`test_login.py` contains one test, `test_login_and_add_to_cart`, which:
 
-Step by step: how I set it up
-Step 1: Install the Python packages
+1. Launches Chromium in headed mode, so you can watch it run
+2. Opens https://www.saucedemo.com/
+3. Signs in with the site's public demo account
+4. Adds the **Sauce Labs Backpack** to the cart
+5. Opens the cart and asserts that "Sauce Labs Backpack" is listed
+6. Saves a screenshot of the cart as `cart_screenshot.png`
+7. Closes the browser
 
-I opened Command Prompt on my Windows computer.
-I installed the required packages using the following command: pip install playwright pytest
-After that finished, I ran playwright install so that Playwright could download the browsers it needs.
+Elements are found by their `data-test` attributes where the site provides them, which keeps the selectors stable when styling changes.
 
-Step 2: Save the project files
+## Tech used
 
-I created a folder for the project on my Desktop called playwright-qa-tests.
-Inside that folder I saved my test file as test_login.py.
-I also saved this README in the same folder as README.md.
+- Python 3
+- [Playwright for Python](https://playwright.dev/python/) (sync API)
+- [pytest](https://docs.pytest.org/)
 
-Step 3: Run the test
+## Getting started
 
-I opened Command Prompt again.
-I navigated into the project folder using: cd %HOMEPATH%\Desktop\playwright-qa-tests
-Once I was in that folder, I ran the test using: pytest -s
-A real browser opened, performed the login, added the backpack item to the cart, opened the cart page, checked that the correct item text was present, took a screenshot named cart_screenshot.png, and then closed the browser. The screenshot is saved in the same folder.
+```bash
+git clone https://github.com/JonD-33/Playwright-QA-Automation-project.git
+cd Playwright-QA-Automation-project
 
-Website under test
+python -m pip install playwright pytest
+python -m playwright install chromium
+```
 
-I am using the public demo website https://www.saucedemo.com/
+## Running the test
 
-The credentials provided by the site are:
-Username: standard_user
-Password: secret_sauce
+```bash
+pytest -s
+```
 
-Why I built this
+A Chromium window opens, runs the flow, and closes. When it finishes, `cart_screenshot.png` is in the folder you ran the command from.
 
+## Test data
 
-I made this project to practice modern UI automation using Playwright and Pytest.
+SauceDemo publishes its demo credentials on its own login page:
+
+| Field | Value |
+| --- | --- |
+| Username | `standard_user` |
+| Password | `secret_sauce` |
+
+## Project structure
+
+```
+.
+├── test_login.py   # the UI test
+├── LICENSE.txt
+└── README.md
+```
+
+## What this project demonstrates
+
+- Driving a real browser with Playwright from Python
+- Writing a pytest test with a clear assertion on the result
+- Choosing stable `data-test` selectors
+- Capturing a screenshot as test evidence
+
+## License
+
+MIT. See [LICENSE.txt](LICENSE.txt).
